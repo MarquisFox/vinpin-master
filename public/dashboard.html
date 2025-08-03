@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="dashboard-style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Система анализа звонков</title>
+  </head>
+  <body>
+    <div id="site-title">
+      <div id="title-container">
+        <img src="images/analys-icon.png" height="27" width="27" />
+        <div class="site-title-text title">СИСТЕМА АНАЛИЗА ЗВОНКОВ</div>
+        <img src="images/analys-icon.png" height="27" width="27" />
+      </div>
+      <div id="underline"></div>
+    </div>
+    <div class="blocks">
+      <div id="general-statistics-container">
+        <div id="general-statistics-title" class="title">Общая статистика</div>
+        <div id="charts-container">
+          <!-- Первая пара: позитивные звонки -->
+          <div class="chart-pair">
+            <div class="pie-chart-block-size">
+              <canvas id="positiveCallsChart"></canvas>
+            </div>
+            <div class="line-chart-block-size">
+              <canvas id="positiveTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Вторая пара: негативные звонки -->
+          <div class="chart-pair">
+            <div class="pie-chart-block-size">
+              <canvas id="negativeCallsChart"></canvas>
+            </div>
+            <div class="line-chart-block-size">
+              <canvas id="negativeTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Третья пара: нейтральные звонки -->
+          <div class="chart-pair">
+            <div class="pie-chart-block-size">
+              <canvas id="neutralCallsChart"></canvas>
+            </div>
+            <div class="line-chart-block-size">
+              <canvas id="neutralTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="histogram-container">
+          <div class="date-filter">
+            <input type="date" id="dateFilter" class="date-input" />
+          </div>
+          <div class="histogram">
+            <canvas id="callsHistogramChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-areas-container">
+        <div id="problem-areas-title" class="title">Проблемные зоны</div>
+        <div class="managers-container">
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 40</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 37</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 28</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 25</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 20</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 18</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 15</div>
+            <button class="details">Детали</button>
+          </div>
+
+          <div class="manager">
+            <img src="images/avatar.svg" />
+            <div class="name">Иванов Иван Иванович</div>
+            <div class="separator"></div>
+            <div class="problems-percent">% ошибок - 10</div>
+            <button class="details">Детали</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="dashboard-charts.js"></script>
+  </body>
+</html>

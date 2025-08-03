@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="managers-style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Система анализа звонков</title>
+  </head>
+  <body>
+    <div id="site-title">
+      <div id="title-container">
+        <img src="images/analys-icon.png" height="27" width="27" />
+        <div class="site-title-text title">СИСТЕМА АНАЛИЗА ЗВОНКОВ</div>
+        <img src="images/analys-icon.png" height="27" width="27" />
+      </div>
+      <div id="underline"></div>
+    </div>
+    <div class="blocks">
+      <div id="managers-container">
+        <div id="managers-title" class="title">Менеджеры</div>
+
+        <div class="managers-card">
+          <div id="site-title2">
+            <div id="title-container2">
+              <div class="manager-name">Иванов Иван Иванович</div>
+              <div id="underline2"></div>
+            </div>
+          </div>
+          <div class="content-container">
+            <div class="left-content">
+              <div class="portrait">
+                <img src="images/portrait.svg" class="portrait-img" />
+              </div>
+              <div class="statistical-period-input-container">
+                <div class="statistical-period-title">Период статистики</div>
+                <div class="date-filter">
+                  С
+                  <input
+                    type="date"
+                    id="dateFilter1"
+                    class="date-input start-date"
+                  />
+                </div>
+                <div class="date-filter2">
+                  По
+                  <input
+                    type="date"
+                    id="dateFilter2"
+                    class="date-input end-date"
+                  />
+                </div>
+              </div>
+              <div class="buttons-container">
+                <div class="buttons1">
+                  <button class="details">Звонки</button>
+                  <button id="add-recommendation" class="details">
+                    Добавить рекомендацию
+                  </button>
+                </div>
+
+                <div class="buttons2">
+                  <button id="details">Детали</button>
+                </div>
+              </div>
+              <div class="rating">
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+              </div>
+            </div>
+            <div class="chart-pair">
+              <div class="line-chart-block-size">
+                <canvas class="errors-chart"></canvas>
+              </div>
+              <div class="line-chart-block-size">
+                <canvas class="penalties-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="recommendations">
+            <div class="recommendations-title-container">
+              <img src="images/book-icon.svg" />
+              <div class="recommendations-title">Рекомендации</div>
+              <img src="images/book-icon.svg" />
+            </div>
+            <div class="recommendations-accordion">
+              <!-- Рекомендация 1 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Совет по паузам в разговоре</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Средняя пауза в ваших звонках — 7 секунд. Используйте это
+                  время для уточняющих вопросов: «Вам удобнее утром или
+                  вечером?»
+                </div>
+              </div>
+              <!-- Рекомендация 2 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Улучшение скриптов</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Добавьте в диалог больше открытых вопросов, например: «Какие
+                  критерии для вас важны при выборе?»
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="managers-card">
+          <div id="site-title2">
+            <div id="title-container2">
+              <div class="manager-name">Иванов Иван Иванович</div>
+              <div id="underline2"></div>
+            </div>
+          </div>
+          <div class="content-container">
+            <div class="left-content">
+              <div class="portrait">
+                <img src="images/portrait.svg" class="portrait-img" />
+              </div>
+              <div class="statistical-period-input-container">
+                <div class="statistical-period-title">Период статистики</div>
+                <div class="date-filter">
+                  С
+                  <input
+                    type="date"
+                    id="dateFilter1"
+                    class="date-input start-date"
+                  />
+                </div>
+                <div class="date-filter2">
+                  По
+                  <input
+                    type="date"
+                    id="dateFilter2"
+                    class="date-input end-date"
+                  />
+                </div>
+              </div>
+              <div class="buttons-container">
+                <div class="buttons1">
+                  <button class="details">Звонки</button>
+                  <button id="add-recommendation" class="details">
+                    Добавить рекомендацию
+                  </button>
+                </div>
+
+                <div class="buttons2">
+                  <button id="details">Детали</button>
+                </div>
+              </div>
+              <div class="rating">
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+              </div>
+            </div>
+            <div class="chart-pair">
+              <div class="line-chart-block-size">
+                <canvas class="errors-chart"></canvas>
+              </div>
+              <div class="line-chart-block-size">
+                <canvas class="penalties-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="recommendations">
+            <div class="recommendations-title-container">
+              <img src="images/book-icon.svg" />
+              <div class="recommendations-title">Рекомендации</div>
+              <img src="images/book-icon.svg" />
+            </div>
+            <div class="recommendations-accordion">
+              <!-- Рекомендация 1 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Совет по паузам в разговоре</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Средняя пауза в ваших звонках — 7 секунд. Используйте это
+                  время для уточняющих вопросов: «Вам удобнее утром или
+                  вечером?»
+                </div>
+              </div>
+              <!-- Рекомендация 2 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Улучшение скриптов</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Добавьте в диалог больше открытых вопросов, например: «Какие
+                  критерии для вас важны при выборе?»
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="managers-card">
+          <div id="site-title2">
+            <div id="title-container2">
+              <div class="manager-name">Иванов Иван Иванович</div>
+              <div id="underline2"></div>
+            </div>
+          </div>
+          <div class="content-container">
+            <div class="left-content">
+              <div class="portrait">
+                <img src="images/portrait.svg" class="portrait-img" />
+              </div>
+              <div class="statistical-period-input-container">
+                <div class="statistical-period-title">Период статистики</div>
+                <div class="date-filter">
+                  С
+                  <input
+                    type="date"
+                    id="dateFilter1"
+                    class="date-input start-date"
+                  />
+                </div>
+                <div class="date-filter2">
+                  По
+                  <input
+                    type="date"
+                    id="dateFilter2"
+                    class="date-input end-date"
+                  />
+                </div>
+              </div>
+              <div class="buttons-container">
+                <div class="buttons1">
+                  <button class="details">Звонки</button>
+                  <button id="add-recommendation" class="details">
+                    Добавить рекомендацию
+                  </button>
+                </div>
+
+                <div class="buttons2">
+                  <button id="details">Детали</button>
+                  <!-- class="details-btn" -->
+                </div>
+              </div>
+              <div class="rating">
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+                <img src="images/star.svg" />
+              </div>
+            </div>
+            <div class="chart-pair">
+              <div class="line-chart-block-size">
+                <canvas class="errors-chart"></canvas>
+              </div>
+              <div class="line-chart-block-size">
+                <canvas class="penalties-chart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="recommendations">
+            <div class="recommendations-title-container">
+              <img src="images/book-icon.svg" />
+              <div class="recommendations-title">Рекомендации</div>
+              <img src="images/book-icon.svg" />
+            </div>
+            <div class="recommendations-accordion">
+              <!-- Рекомендация 1 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Совет по паузам в разговоре</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Средняя пауза в ваших звонках — 7 секунд. Используйте это
+                  время для уточняющих вопросов: «Вам удобнее утром или
+                  вечером?»
+                </div>
+              </div>
+              <!-- Рекомендация 2 -->
+              <div class="accordion-item">
+                <button class="accordion-header">
+                  <span>Улучшение скриптов</span>
+                  <img src="images/arrow-down.svg" class="accordion-icon" />
+                </button>
+                <div class="accordion-content">
+                  Добавьте в диалог больше открытых вопросов, например: «Какие
+                  критерии для вас важны при выборе?»
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sites-list">
+        <div class="site-number">1</div>
+        <div class="site-number">2</div>
+        <div class="site-number">3</div>
+        <div class="site-number">4</div>
+        <div class="site-number">5</div>
+        <div class="site-number">6</div>
+        <div class="site-number">7</div>
+        <div class="site-number">8</div>
+        <div class="site-number">9</div>
+        <div class="site-number">10</div>
+        <div class="site-number">11</div>
+        <div class="site-number">12</div>
+        <div class="site-number">13</div>
+      </div>
+    </div>
+
+    <script src="managers-charts.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="calls-style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Система анализа звонков</title>
+  </head>
+  <body>
+    <div id="site-title">
+      <div id="title-container">
+        <img src="images/analys-icon.png" height="27" width="27" />
+        <div class="site-title-text title">СИСТЕМА АНАЛИЗА ЗВОНКОВ</div>
+        <img src="images/analys-icon.png" height="27" width="27" />
+      </div>
+      <div id="underline"></div>
+    </div>
+
+    <div class="blocks">
+      <div class="left-blocks">
+        <div class="filter-block">
+          <div class="statistical-period-input-container">
+            <div class="statistical-period-title">Период звонков</div>
+            <div class="date-filter">
+              С
+              <input
+                type="date"
+                id="dateFilter1"
+                class="date-input start-date"
+              />
+            </div>
+            <div class="date-filter2">
+              По
+              <input type="date" id="dateFilter2" class="date-input end-date" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-blocks">
+        <div id="calls-table-block">
+          <div id="calls-title" class="title">Список звонков</div>
+          <table class="calls-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Менеджер</th>
+                <th>Длительность</th>
+                <th>Статус NLP</th>
+              </tr>
+            </thead>
+            <tbody id="calls-data"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script src="calls.js"></script>
+  </body>
+</html>

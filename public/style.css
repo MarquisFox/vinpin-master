@@ -1,0 +1,225 @@
+:root {
+  --block-width: 60vw;
+  --block-width-mobile: 80vw;
+  --block-height: min-content;
+}
+
+html,
+body {
+  background-color: #f1f1f1;
+  height: 100%;
+  margin: 0;
+  scroll-behavior: smooth; /* плавное перемещение-скролл для всех якорей*/
+  overflow: hidden;
+}
+
+header {
+  box-shadow: 0 0 10px 5px rgba(53, 53, 53, 0.63);
+  width: 100%;
+  height: 10vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+
+  position: fixed;
+  top: -0.001vh;
+  z-index: 11;
+}
+
+#logo {
+  height: 5vh;
+  position: absolute;
+  left: 2.5vw;
+  cursor: pointer;
+}
+
+a.link {
+  display: inline-block;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  color: #2688cb;
+}
+
+/*#region menu*/
+.Up-menu {
+  display: flex;
+  position: relative;
+  margin: auto auto auto auto;
+  justify-content: space-between;
+  width: 30vw;
+
+  font-family: "Arial";
+  font-size: 22px;
+  color: #000000;
+}
+a.menua,
+a.menua:visited {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.5s;
+
+  /*background: linear-gradient(#000 0 0) top / 100% var(--d, 0%) no-repeat;
+      transition: 0.5s;*/
+}
+
+a.menua:hover {
+  color: #e30613;
+  text-decoration: none;
+  cursor: pointer; /*
+      --d: 50%;*/
+}
+/* нижнее подчёркивание из центра */
+a.menua::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #e30613;
+  transition: all 0.5s ease;
+  transform: translateX(-50%);
+}
+
+a.menua:hover::after {
+  width: 100%;
+}
+
+/* анимация нижнего подчёркивания для второго меню(мобильная версия)*/
+a.menub,
+a.menub:visited {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+
+a.menub::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #185781;
+  width: 0;
+  transition: 0.3s;
+}
+
+a.menub:hover:after {
+  width: 100%;
+}
+
+.menu-triger {
+  background: url(images/menu-burger.svg) 0 0 repeat;
+  background-size: 50px 50px;
+  background-position: center;
+  display: block;
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  left: 15px;
+  top: 0px;
+}
+.menu-close {
+  background: url(images/exit.svg) 0 0 repeat;
+  background-size: 50px 50px;
+  display: block;
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 100;
+}
+.menu-popup {
+  background: white;
+  display: none;
+  position: absolute;
+  left: -110%;
+  top: 0;
+  width: 250px;
+  box-sizing: border-box;
+  padding: 30px;
+  z-index: 9999;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+}
+.menu-popup ul {
+  margin: 0;
+  padding: 0;
+}
+.menu-popup li {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+}
+.menu-popup li a {
+  font-size: 18px;
+  font-family: "Arial";
+  color: #185781;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.body_pointer * {
+  cursor: pointer;
+}
+
+/*#endregion*/
+
+main {
+  display: inline-block;
+  width: 100vw;
+  min-height: 90vh; /* Минимальная высота чтобы контент растягивался на всю доступную высоту не выходя за пределы main*/
+  flex: 1; /* Основной контент растягивается, чтобы занять всё доступное пространство */
+  height: calc(100vh - 10vh); /* Высота окна минус высота шапки */
+  margin-top: 10vh; /* Отступ сверху равен высоте шапки */
+}
+
+.wrapper {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Шапка, основной контент, футер */
+  height: min-content; /* Минимальная высота — вся высота окна */
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/*#region mobile adaptation*/
+@media screen and (orientation: portrait) and (min-device-width: 320px) and (max-device-width: 820px) {
+  .Up-menu {
+    width: 100%;
+    margin: auto;
+    display: none;
+  }
+}
+
+@media screen and (orientation: portrait) and (min-device-width: 375px) and (max-device-width: 667px) {
+  .menu-triger {
+    width: 20px;
+    height: 20px;
+    background-size: 20px 20px;
+    top: 6px;
+  }
+
+  .menu-close {
+    width: 20px;
+    height: 20px;
+    background-size: 20px 20px;
+  }
+}
+
+@media screen and (min-device-width: 821px) {
+  .menu-triger {
+    display: none;
+  }
+}
+/*#endregion*/

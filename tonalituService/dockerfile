@@ -1,0 +1,30 @@
+# Используем официальный образ Python
+FROM python:3.9-slim
+
+# Устанавливаем необходимые зависимости
+RUN apt-get update && apt-get install -y \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Устанавливаем зависимости Python
+COPY requirements.txt /app/
+WORKDIR /app
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копируем модель fasttext
+COPY fasttext-social-network-model.bin /app/fasttext-social-network-model.bin
+
+# Копируем исходный код приложения в контейнер
+COPY . /app/
+
+# Устанавливаем переменные окружения (если нужно)
+ENV KAFKA_BROKER=localhost:9092
+ENV INPUT_TOPIC=speachToTextTopic
+ENV OUTPUT_TOPIC=tonalityTopic
+
+# Открываем порт, если нужно для общения с контейнером
+EXPOSE 8080
+
+# Команда для запуска приложения
+CMD ["python", "your_script.py"]

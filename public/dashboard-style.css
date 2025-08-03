@@ -1,0 +1,299 @@
+:root {
+  --block-width: 60vw;
+  --block-width-mobile: 80vw;
+  --block-height: min-content;
+}
+
+html,
+body {
+  background-color: #f1f1f1;
+  height: 100%;
+  margin: 0;
+  scroll-behavior: smooth; /* плавное перемещение-скролл для всех якорей*/
+}
+/* Стили для кнопки "наверх" */
+#scrollToTopBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-image: url(images/up_button.svg);
+  background-size: 75px 75px;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 48px; /*6vh*/
+  width: 56px; /*3vw*/
+  cursor: pointer;
+  padding: 0px;
+  border-radius: 100px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Горизонтальное смещение, вертикальное смещение, размытие и цвет тени */
+  transition: box-shadow 0.5s, background-image 0.5s, background-color 0.5s;
+}
+
+#scrollToTopBtn:hover {
+  /*box-shadow: 0 0 50px rgba(0, 0, 0, 0.5); /* Горизонтальное смещение, вертикальное смещение, размытие и цвет тени */
+  background-image: url(images/up_button0.png);
+  border: 1px solid #185781;
+  background-color: transparent;
+}
+
+.blocks {
+  margin-top: 15vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: min-content; /*height: 430vh;*/
+  gap: 8vh;
+}
+
+.title {
+  font-family: "Arial";
+  font-size: 24px;
+  font-weight: bold;
+  /*
+      position: relative;
+      top: 1vh;
+      */
+  /* padding-top: 1vh; */
+  width: 20vw;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  color: #000000;
+}
+
+.block-size {
+  width: var(--block-width);
+  height: var(--block-height);
+}
+
+.text {
+  position: relative;
+  top: 2.25vh;
+  padding-left: 2.5vw;
+  padding-right: 2.5vw;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: "Arial";
+  font-size: 18px;
+  text-align: justify;
+}
+
+/*#region title*/
+#site-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 3vw;
+}
+
+#title-container {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  width: min-content;
+}
+
+#underline {
+  position: relative;
+  background-color: #b00000;
+  width: 24vw;
+  height: 0.6vh;
+  border-radius: 50px;
+}
+/*#endregion*/
+
+/*#region general-statistics*/
+#general-statistics-container {
+  position: relative;
+  top: 0vh;
+  border: #b00000 1px solid;
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 7vh; /* расстояние между элементами */
+  padding: 20px; /* отступы внутри контейнера */
+  width: min-content;
+}
+
+#general-statistics-title {
+  margin-bottom: 3vh;
+}
+
+#charts-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 6vh;
+}
+
+.chart-pair {
+  display: flex;
+  gap: 2vw;
+  width: min-content;
+}
+
+.histogram-container {
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid #ddd;
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 30px;
+  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.date-filter {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.date-input {
+  padding: 8px 12px;
+  border: 1px solid #e30613;
+  border-radius: 4px;
+  font-family: Arial;
+  font-size: 16px;
+}
+
+#callsHistogramChart {
+  /* width: 90% !important;
+  height: 400px !important; */
+  max-height: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Стили для отдельных элементов круговых диаграмм */
+.pie-chart-block-size {
+  width: 31vw;
+  height: min-content;
+  border: 1px solid #eee;
+  border-radius: 30px;
+  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.line-chart-block-size {
+  width: 47vw;
+  height: min-content;
+  margin: auto;
+  border: 1px solid #eee;
+  border-radius: 30px;
+  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+/*#endregion*/
+
+.problem-areas-container {
+  width: 78vw; /*ширина блоков графиков+ширина блоков круг диаграмм*/
+  height: min-content;
+  margin: auto;
+  margin-bottom: 5vh;
+  border: 1px solid #eee;
+  border-radius: 30px;
+  padding: 15px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#problem-areas-title {
+  margin-bottom: 5vh;
+}
+
+.managers-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 5vh;
+}
+
+.manager {
+  position: relative;
+  border: #e30613 1px solid;
+  border-radius: 10px;
+  height: min-content;
+  width: 99%;
+  padding: 0.5vw;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25vw;
+}
+
+.name {
+  font-family: "Arial";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.separator {
+  position: relative;
+  background: rgba(217, 217, 217, 0.5);
+  width: 0.25vw;
+  height: 10vh;
+  border-radius: 50px;
+  display: inline-block; /* Для корректного отображения в строке */
+}
+
+.problems-percent {
+  font-family: "Arial";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.details {
+  position: relative;
+  margin-left: 44.25vw;
+}
+
+button {
+  background-color: rgba(0, 0, 0, 0.25);
+  border: none;
+  border-radius: 10px;
+  padding-top: 0.6vw;
+  padding-bottom: 0.6vw;
+  padding-left: 1vw;
+  padding-right: 1vw;
+  font-family: "Arial";
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  transition: background-color 0.5s;
+}
+
+button:hover {
+  cursor: pointer;
+  background-color: #03a103;
+}

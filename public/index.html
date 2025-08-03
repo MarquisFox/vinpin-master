@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Система анализа звонков</title>
+    <script
+      src="https://code.jquery.com/jquery-3.6.3.js"
+      integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <script>
+        $(function () {
+          let $menu_popup = $(".menu-popup");
+
+          $(".menu-triger").click(function () {
+            $("body").addClass("body_pointer");
+            $menu_popup.show(0);
+            $menu_popup.animate(
+              {
+                left:
+                  parseInt($menu_popup.css("left"), 10) == 0
+                    ? -$menu_popup.outerWidth()
+                    : 0,
+              },
+              300
+            );
+            return false;
+          });
+
+          $(".menu-close").click(function () {
+            $("body").removeClass("body_pointer");
+            $menu_popup.animate(
+              {
+                left:
+                  parseInt($menu_popup.css("left"), 10) == 0
+                    ? -$menu_popup.outerWidth()
+                    : 0,
+              },
+              300,
+              function () {
+                $menu_popup.hide(0);
+              }
+            );
+            return false;
+          });
+
+          $(document).on("click", function (e) {
+            if (!$(e.target).closest(".menu-popup").length) {
+              $("body").removeClass("body_pointer");
+              $menu_popup.animate(
+                {
+                  left:
+                    parseInt($menu_popup.css("left"), 10) == 0
+                      ? -$menu_popup.outerWidth()
+                      : 0,
+                },
+                300,
+                function () {
+                  $menu_popup.hide(0);
+                }
+              );
+            }
+          });
+        });
+      </script>
+      <!-- Кнопка "наверх" -->
+      <button onclick="scrollToTop()" id="scrollToTopBtn" title="Наверх">
+        <!--<img src="images/up_button.svg" width="50px" height="50px" />-->
+      </button>
+
+      <header>
+        <div class="Up-menu">
+          <div class="Up-menu-center-button-L">
+            <a href="dashboard.html" target="window1" class="menua"
+              >Дашборд аналитики</a
+            >
+          </div>
+          <div class="Up-menu-center-button">
+            <a href="calls.html" target="window1" class="menua">Звонки</a>
+          </div>
+          <div class="Up-menu-center-button-R">
+            <a href="managers.html" target="window1" class="menua">Менеджеры</a>
+          </div>
+        </div>
+        <img
+          src="images/logo-site.svg"
+          id="logo"
+          onclick="window.location.href='https://vinpin.ru';"
+        />
+        <div class="menu">
+          <a class="menu-triger" href="#"></a>
+          <div class="menu-popup">
+            <a class="menu-close" href="#"></a>
+            <ul>
+              <li><a href="#services" class="menub">Дашборд аналитики</a></li>
+              <li><a href="#about-us" class="menub">Все звонки</a></li>
+              <li><a href="#how-we-work" class="menub">Менеджеры</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <iframe
+          src="dashboard.html"
+          width="100%"
+          height="100%"
+          style="border: none"
+          name="window1"
+        >
+        </iframe>
+      </main>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>

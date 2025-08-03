@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="29-03-2025-5.1" author="HarrowX">
+
+        <!-- Иванова Анна Павловна -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-16"/>
+            <column name="duration" value="145"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="1"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-18"/>
+            <column name="duration" value="320"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="1"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-20"/>
+            <column name="duration" value="87"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="1"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-22"/>
+            <column name="duration" value="210"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="1"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Петрова Елена Владимировна -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-17"/>
+            <column name="duration" value="65"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="2"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-19"/>
+            <column name="duration" value="183"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="2"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-21"/>
+            <column name="duration" value="42"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="2"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-23"/>
+            <column name="duration" value="278"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="2"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Сидорова Ольга Игоревна -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-15"/>
+            <column name="duration" value="96"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="3"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-17"/>
+            <column name="duration" value="154"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="3"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-19"/>
+            <column name="duration" value="201"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="3"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Растерянная тональность -->
+            <column name="date" value="2025-03-21"/>
+            <column name="duration" value="83"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="3"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="5"/>
+        </insert>
+
+        <!-- Кузнецова Мария Сергеевна -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-16"/>
+            <column name="duration" value="132"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="4"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-18"/>
+            <column name="duration" value="67"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="4"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-20"/>
+            <column name="duration" value="189"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="4"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Растерянная тональность -->
+            <column name="date" value="2025-03-22"/>
+            <column name="duration" value="112"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="4"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="5"/>
+        </insert>
+
+        <!-- Смирнова Дарья Александровна -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-17"/>
+            <column name="duration" value="178"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="5"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-19"/>
+            <column name="duration" value="95"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="5"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Формальная тональность -->
+            <column name="date" value="2025-03-21"/>
+            <column name="duration" value="203"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="5"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="6"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-23"/>
+            <column name="duration" value="64"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="5"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Иванов Дмитрий Петрович -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-15"/>
+            <column name="duration" value="112"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="6"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-18"/>
+            <column name="duration" value="276"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="6"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-20"/>
+            <column name="duration" value="88"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="6"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-22"/>
+            <column name="duration" value="154"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="6"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Петров Алексей Викторович -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-16"/>
+            <column name="duration" value="143"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="7"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-18"/>
+            <column name="duration" value="67"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="7"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Формальная тональность -->
+            <column name="date" value="2025-03-20"/>
+            <column name="duration" value="192"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="7"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="6"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-22"/>
+            <column name="duration" value="105"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="7"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Сидоров Артем Олегович -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-17"/>
+            <column name="duration" value="156"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="8"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-19"/>
+            <column name="duration" value="82"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="8"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-21"/>
+            <column name="duration" value="211"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="8"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-23"/>
+            <column name="duration" value="73"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="8"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Кузнецов Андрей Николаевич -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-15"/>
+            <column name="duration" value="124"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="9"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-18"/>
+            <column name="duration" value="298"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="9"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-20"/>
+            <column name="duration" value="91"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="9"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Агрессивная тональность -->
+            <column name="date" value="2025-03-22"/>
+            <column name="duration" value="167"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="9"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="4"/>
+        </insert>
+
+        <!-- Смирнов Павел Дмитриевич -->
+        <insert tableName="call">
+            <!-- Успешный звонок (SUCCESS), Позитивная тональность -->
+            <column name="date" value="2025-03-16"/>
+            <column name="duration" value="132"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="10"/>
+            <column name="status_id" value="1"/>
+            <column name="tonality_id" value="1"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Неудачный звонок (FAILED), Негативная тональность -->
+            <column name="date" value="2025-03-19"/>
+            <column name="duration" value="78"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="10"/>
+            <column name="status_id" value="2"/>
+            <column name="tonality_id" value="3"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Требуется обратный звонок (CALLBACK), Нейтральная тональность -->
+            <column name="date" value="2025-03-21"/>
+            <column name="duration" value="204"/>
+            <column name="is_recommendation_present" value="1"/>
+            <column name="manager_id" value="10"/>
+            <column name="status_id" value="3"/>
+            <column name="tonality_id" value="2"/>
+        </insert>
+        <insert tableName="call">
+            <!-- Перенаправлен (TRANSFERRED), Растерянная тональность -->
+            <column name="date" value="2025-03-23"/>
+            <column name="duration" value="115"/>
+            <column name="is_recommendation_present" value="0"/>
+            <column name="manager_id" value="10"/>
+            <column name="status_id" value="4"/>
+            <column name="tonality_id" value="5"/>
+        </insert>
+
+    </changeSet>
+</databaseChangeLog>

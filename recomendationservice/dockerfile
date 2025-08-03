@@ -1,0 +1,20 @@
+# Используем официальный Python образ как базовый
+FROM python:3.9-slim
+
+# Устанавливаем рабочую директорию
+WORKDIR /app
+
+# Копируем файлы проекта в контейнер
+COPY . /app
+
+# Устанавливаем зависимости
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Устанавливаем модель spaCy для русского языка
+RUN python -m spacy download ru_core_news_sm
+
+# Открываем порт для Kafka и приложения (если нужно)
+EXPOSE 9092
+
+# Запускаем скрипт
+CMD ["python", "your_script.py"]

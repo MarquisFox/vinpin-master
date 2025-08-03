@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="29-03-2025-3.1" author="HarrowX">
+        <!-- Успешный звонок -->
+        <insert tableName="status">
+            <column name="id" value="1" />
+            <column name="text" value="Успешный" />
+            <column name="code" value="SUCCESS" />
+        </insert>
+
+        <!-- Неудачный звонок -->
+        <insert tableName="status">
+            <column name="id" value="2" />
+            <column name="text" value="Неудачный" />
+            <column name="code" value="FAILED" />
+        </insert>
+
+        <!-- Требуется обратный звонок -->
+        <insert tableName="status">
+            <column name="id" value="3" />
+            <column name="text" value="Требуется обратный звонок" />
+            <column name="code" value="CALLBACK" />
+        </insert>
+
+        <!-- Перенаправлен -->
+        <insert tableName="status">
+            <column name="id" value="4" />
+            <column name="text" value="Перенаправлен" />
+            <column name="code" value="TRANSFERRED" />
+        </insert>
+
+        <!-- Прерванный звонок -->
+        <insert tableName="status">
+            <column name="id" value="5" />
+            <column name="text" value="Прерванный" />
+            <column name="code" value="DROPPED" />
+        </insert>
+    </changeSet>
+</databaseChangeLog>

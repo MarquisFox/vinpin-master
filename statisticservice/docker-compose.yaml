@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_DB: statisticservice
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5400:5432"
+    networks:
+      - db_network
+
+
+  zookeeper:
+    image: zookeeper
+    ports:
+      - "2181:2181"
+    networks:
+      - kafka-net
+
+  kafka:
+    image: confluentinc/cp-kafka:latest
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092x`
+      KAFKA_CREATE_TOPICS: "statistics_request:1:1,analyze_response:1:1,statistics_response:1:1,groups_newsfeed_request:1:1,statistics_newsfeed_request:1:1,analyze_request:1:1"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CLUSTER_ID: "cluster-id"
+      KAFKA_CLUSTER_NAME: "kafka-cluster"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    #      KAFKA_NODE_ID: "1"
+    #      KAFKA_PROCESS_ROLES: "broker,controller"
+    #      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+    #      KAFKA_CONTROLLER_LISTENER_NAMES: "PLAINTEXT"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - kafka-net
+
+networks:
+  db_network:
+    driver: bridge
+  kafka-net:
+    driver: bridge
